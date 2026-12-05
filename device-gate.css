@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Device Gate — blocks phones, tablets and small windows.
+   The site is built for laptop/desktop screens (>= 1024px wide, mouse/trackpad).
+   Keep the media query in sync with BLOCK_QUERY in device-gate.js.
+   ========================================================================== */
+
+#device-gate {
+  display: none;
+}
+
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  html,
+  body {
+    height: 100% !important;
+    overflow: hidden !important;
+    background: #000205 !important;
+  }
+
+  body > *:not(#device-gate) {
+    display: none !important;
+  }
+
+  #device-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+    background: radial-gradient(circle at 50% 0%, #0b0f16 0%, #040609 60%, #000205 100%);
+    color: #e6e8ec;
+    font-family: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .device-gate__card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 28px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.025);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+
+
+  .device-gate__icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 22px;
+    display: block;
+    color: #9aa3ad;
+  }
+
+  .device-gate__eyebrow {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #7d8590;
+  }
+
+  .device-gate__title {
+    margin: 0 0 14px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: #f4f5f7;
+  }
+
+  .device-gate__text {
+    margin: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #a3aab3;
+  }
+
+  .device-gate__meta {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #8b939d;
+  }
+}
